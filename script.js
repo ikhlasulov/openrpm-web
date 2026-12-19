@@ -174,6 +174,9 @@
 
         /** Queue neighbours of the current question, one idle callback at a time. */
         schedule(current) {
+            // On 2g / data-saver, aheadCount is 0: skip prefetching entirely,
+            // including the previous question.
+            if (this.aheadCount === 0) return;
             if (this.scheduled) return;
             this.scheduled = true;
 
