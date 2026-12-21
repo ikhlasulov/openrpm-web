@@ -513,7 +513,7 @@
             document.getElementById('final-iq').innerText = finalIQ;
 
             let diagnosisText = "";
-            if (finalIQ >= 140) diagnosisText = this.t('diag_exceptional');
+            if (finalIQ > 140) diagnosisText = this.t('diag_exceptional');
             else if (finalIQ >= 121) diagnosisText = this.t('diag_high');
             else if (finalIQ >= 111) diagnosisText = this.t('diag_above_avg');
             else if (finalIQ >= 91) diagnosisText = this.t('diag_avg');
