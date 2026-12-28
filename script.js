@@ -465,6 +465,7 @@
         finishTest() {
             clearInterval(this.timerInterval);
             this.testActive = false;
+            this.hideConfirm();
             this.screens.test.classList.add('hidden');
             this.screens.result.classList.remove('hidden');
             this.calculateResults();
