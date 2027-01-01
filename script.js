@@ -10,6 +10,22 @@
         prefetchBehind: 1,
     };
 
+    // Storage can be disabled (private mode, blocked cookies), so never let it
+    // break the test.
+    function readStorage(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) { /* storage may be disabled */ }
+    }
+
     const NORMATIVE_DISTRIBUTION = {
         0:  [0, 0, 0, 0, 0],
         15: [8, 4, 2, 1, 0],
@@ -264,12 +280,12 @@
         }
 
         loadSavedAge() {
-            const savedAge = localStorage.getItem('raven_age');
+            const savedAge = readStorage('raven_age');
             if (savedAge && this.dom.userAge) this.dom.userAge.value = savedAge;
         }
 
         determineLanguage() {
-            let lang = localStorage.getItem('raven_lang');
+            let lang = readStorage('raven_lang');
             if (!lang) lang = (navigator.language || navigator.userLanguage || 'en').substring(0, 2);
             if (TRANSLATIONS[lang]) this.currentLang = lang;
             else this.currentLang = 'en';
@@ -292,7 +308,7 @@
         }
 
         changeLanguage(lang) {
-            localStorage.setItem('raven_lang', lang);
+            writeStorage('raven_lang', lang);
             this.currentLang = lang;
             document.documentElement.lang = lang;
             this.applyTranslations();
@@ -345,7 +361,7 @@
                 this.dom.confirmModal.classList.remove('hidden');
                 return;
             }
-            localStorage.setItem('raven_age', age);
+            writeStorage('raven_age', age);
             this.agePercent = parseInt(age);
             this.screens.intro.classList.add('hidden');
             this.screens.test.classList.remove('hidden');
